@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Shukur - Full-Stack Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#A3E635", // Lime green accent from screenshot
+              "primary-hover": "#84CC16",
+              "background-light": "#F3F4F6", // Light gray for light mode
+              "background-dark": "#0B1215", // Deep dark green/black from screenshot
+              "card-light": "#FFFFFF",
+              "card-dark": "#121A1D", // Slightly lighter dark for cards
+              "text-light": "#1F2937",
+              "text-dark": "#D1D5DB",
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              xl: "1rem",
+              "2xl": "1.5rem",
+              "3xl": "2rem",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b1215;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1f2937;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #374151;
+      }
+      .glass-nav {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .hero-glow {
+        background: radial-gradient(
+          circle,
+          rgba(163, 230, 53, 0.15) 0%,
+          rgba(211, 235, 245, 0) 70%
+        );
+      }
+    </style>
+  </head>
+  <body
+    class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans transition-colors duration-300"
+  >
+    <nav
+      class="fixed w-full z-50 top-0 start-0 border-b border-gray-200 dark:border-gray-800 bg-background-light/80 dark:bg-background-dark/80 glass-nav"
+    >
+      <div
+        class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
+      >
+        <a class="flex items-center space-x-3 rtl:space-x-reverse" href="#">
+          <span
+            class="self-center text-2xl font-bold whitespace-nowrap dark:text-white"
+            >Tanjil<span class="text-primary">.</span></span
+          >
+        </a>
+        <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+          <button
+            class="text-gray-900 bg-primary hover:bg-primary-hover focus:ring-4 focus:outline-none focus:ring-lime-200 font-medium rounded-full text-sm px-6 py-2.5 text-center dark:text-black dark:focus:ring-lime-900 font-bold transition-all transform hover:scale-105"
+            type="button"
+          >
+            Download CV
+          </button>
+          <button
+            aria-controls="navbar-sticky"
+            aria-expanded="false"
+            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+            data-collapse-toggle="navbar-sticky"
+            type="button"
+          >
+            <span class="sr-only">Open main menu</span>
+            <svg
+              aria-hidden="true"
+              class="w-5 h-5"
+              fill="none"
+              viewBox="0 0 17 14"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M1 1h15M1 7h15M1 13h15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div
+          class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
+          id="navbar-sticky"
+        >
+          <ul
+            class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent dark:bg-gray-800 md:dark:bg-transparent dark:border-gray-700"
+          >
+            <li>
+              <a
+                aria-current="page"
+                class="block py-2 px-3 text-black bg-primary rounded md:bg-transparent md:text-primary md:p-0 font-bold"
+                href="#"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary dark:hover:bg-gray-700 dark:border-gray-700 transition-colors"
+                href="#about"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary dark:hover:bg-gray-700 dark:border-gray-700 transition-colors"
+                href="#skills"
+                >Skills</a
+              >
+            </li>
+            <li>
+              <a
+                class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary dark:hover:bg-gray-700 dark:border-gray-700 transition-colors"
+                href="#projects"
+                >Projects</a
+              >
+            </li>
+            <li>
+              <a
+                class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary md:p-0 dark:text-white dark:hover:text-primary dark:hover:bg-gray-700 dark:border-gray-700 transition-colors"
+                href="#contact"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <section class="relative pt-32 pb-20 overflow-hidden">
+      <div class="absolute inset-0 hero-glow z-0"></div>
+      <div class="max-w-screen-xl mx-auto px-4 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="space-y-6">
+            <div
+              class="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-600 dark:border-gray-700 bg-card-light dark:bg-gray-800 text-sm font-medium text-gray-600 dark:text-gray-300"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse"
+              ></span>
+              Available for opportunities
+            </div>
+            <h1
+              class="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight"
+            >
+              Hi, I'm <span class="text-primary">Tanjilul Islam</span><br />
+              Full-Stack Developer
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-lg">
+              Fresh graduate passionate about creating beautiful web
+              experiences. Skilled in React, Node.js, and modern web
+              technologies.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4">
+              <a
+                class="inline-flex justify-center items-center py-3 px-8 text-base font-bold text-center text-gray-900 rounded-full bg-primary hover:bg-primary-hover focus:ring-4 focus:ring-lime-300 dark:focus:ring-lime-900 transition-transform hover:scale-105"
+                href="#contact"
+              >
+                Get in Touch
+              </a>
+              <a
+                class="inline-flex justify-center items-center py-3 px-8 text-base font-medium text-center text-gray-900 dark:text-white rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-800 transition-all"
+                href="#projects"
+              >
+                View Work
+              </a>
+            </div>
+          </div>
+          <div class="relative flex justify-center md:justify-end">
+            <div class="relative w-72 h-72 md:w-96 md:h-96">
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full rounded-full border-2 border-gray-200 dark:border-gray-700 opacity-20 animate-[spin_10s_linear_infinite]"
+              ></div>
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] rounded-full border border-gray-200 dark:border-gray-800 opacity-10"
+              ></div>
+              <div
+                class="relative w-full h-full rounded-full overflow-hidden border-4 border-card-light dark:border-gray-800 shadow-2xl bg-gray-200 dark:bg-gray-700"
+              >
+                <img
+                  alt="Tanjil Portrait"
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4KUG5Fb-JAkTKzGct94CkVhclyytw-01OsM35ktbL8BX3fgBiAkYZs13ODI6uuG9qO61EXHgQYIie73cWNsXdKXQ-C5R1zZhB856fcdlBWSgRSG-vu9MI4HzWv8V61Im_wi53DOYCleiw4PjrZPbDBhZ3HHxEzQvbXjazLpt7E4RijNKcMZobD5_KiM1FoAaPVjGyxDFfyPTQ14kmqcU-s4s2B91sRCMZZQfL6lxbpXfJHf6Mu9FsoxgX7X1-OxlHq_kacPcrdPcp"
+                />
+              </div>
+              <div
+                class="absolute bottom-4 right-0 md:right-4 bg-card-light dark:bg-gray-800/90 backdrop-blur-sm p-3 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 flex items-center gap-3"
+              >
+                <div class="bg-primary/20 p-2 rounded-full">
+                  <span class="material-icons-outlined text-primary"
+                    >work_outline</span
+                  >
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">Status</p>
+                  <p class="text-sm font-bold text-gray-900 dark:text-white">
+                    Ready to Work
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="w-full bg-primary py-4 overflow-hidden">
+      <div
+        class="flex space-x-12 animate-[marquee_20s_linear_infinite] whitespace-nowrap items-center text-black font-bold text-sm uppercase tracking-wider"
+      >
+        <span class="flex items-center gap-2"
+          ><i class="fab fa-react text-xl"></i> React.js</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><span
+            class="bg-black text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+            >N</span
+          >
+          Next.js</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><i class="fab fa-node-js text-xl"></i> Node.js</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><i class="fas fa-leaf text-xl"></i> MongoDB</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><i class="fas fa-wind text-xl"></i> Tailwind CSS</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><i class="fab fa-react text-xl"></i> React.js</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><span
+            class="bg-black text-white rounded-full w-6 h-6 flex items-center justify-center text-xs"
+            >N</span
+          >
+          Next.js</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><i class="fab fa-node-js text-xl"></i> Node.js</span
+        >
+        <span class="text-lg">✦</span>
+        <span class="flex items-center gap-2"
+          ><i class="fas fa-leaf text-xl"></i> MongoDB</span
+        >
+      </div>
+    </div>
+    <section
+      class="py-24 bg-background-light dark:bg-background-dark"
+      id="about"
+    >
+      <div class="max-w-screen-xl mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div class="relative order-2 md:order-1">
+            <div
+              class="absolute -top-10 -left-10 w-24 h-24 border border-gray-300 dark:border-gray-700 rounded-full opacity-50"
+            ></div>
+            <div
+              class="absolute bottom-10 -right-10 w-16 h-16 border border-primary rounded-full opacity-50"
+            ></div>
+            <div
+              class="absolute top-1/2 -left-16 w-3 h-3 bg-primary rounded-full"
+            ></div>
+            <div
+              class="relative rounded-full overflow-hidden w-72 h-72 md:w-96 md:h-96 mx-auto border-8 border-gray-200 dark:border-card-dark shadow-2xl"
+            >
+              <img
+                alt="Tanjil Profile"
+                class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC49XhUIKPT8zqCKAWgTuP5wem6ZDcSmLoc4UA6a7HBN4-sFNnFF4A9RTB3JRzyu7_M1rm-gQLDEmQ1zG3CBmHQVpWHS_ljlBSwPcvyoN2FHE0gTo2neVc_t_gSt6LTz5NYBGIG_WTBKQ27JgyXlFdyNY0RqGa1hRSRfzg6SP7vHtSvTKnjDhFVB6i2frYXYffyfxsdPPbLO8aErCIZoGWH62Lz-Moy7Fvy2K3Pi2SUMuLJQmX81xdp92abg7uvDeJnkJAzc_rGZbrp"
+              />
+            </div>
+          </div>
+          <div class="order-1 md:order-2 space-y-6">
+            <span
+              class="inline-block py-1 px-3 rounded-full bg-gray-200 dark:bg-gray-800 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2"
+              >● About Me</span
+            >
+            <h2
+              class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white"
+            >
+              Who is <span class="text-primary">Tanjil?</span>
+            </h2>
+            <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300">
+              "Helping businesses grow with creative web design and development
+              solutions."
+            </h3>
+            <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+              Hi, I'm Shukur, a passionate Full-Stack Developer who thrives on
+              turning ideas into visually stunning realities. With a love for
+              creativity and a meticulous eye for detail.
+            </p>
+            <div class="space-y-4 pt-4">
+              <div class="flex items-center gap-4 group">
+                <div
+                  class="w-12 h-12 rounded-lg bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors"
+                >
+                  <span class="material-icons-outlined">email</span>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Email Us At
+                  </p>
+                  <a
+                    class="font-bold text-gray-900 dark:text-white hover:text-primary transition-colors"
+                    href="mailto:tanjilulislam37@gmail.com"
+                    >tanjilulislam37@gmail.com</a
+                  >
+                </div>
+              </div>
+              <div class="flex items-center gap-4 group">
+                <div
+                  class="w-12 h-12 rounded-lg bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors"
+                >
+                  <span class="material-icons-outlined">phone</span>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Phone Number
+                  </p>
+                  <a
+                    class="font-bold text-gray-900 dark:text-white hover:text-primary transition-colors"
+                    href="tel:+8801815198037"
+                    >+880 1815-198037</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="pt-6 flex items-center gap-8">
+              <div>
+                <span class="text-4xl font-extrabold text-primary">01+</span>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Years Experience
+                </p>
+              </div>
+              <a
+                class="inline-flex items-center gap-2 py-3 px-6 rounded-full bg-primary text-black font-bold hover:bg-primary-hover transition-transform hover:scale-105"
+                href="https://drive.google.com/file/d/1EHo5eSXuR7870Z-7FQF599zIDObanOIi/view?usp=sharing" 
+                target="_blank"
+              >
+                My Resume
+                <span class="material-icons-outlined text-sm"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-24 bg-gray-50 dark:bg-[#0E1518]" id="skills">
+      <div class="max-w-screen-xl mx-auto px-4">
+        <div class="mb-12">
+          <span
+            class="inline-block py-1 px-3 rounded-full bg-gray-200 dark:bg-gray-800 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-4"
+            >● My Skills</span
+          >
+          <h2
+            class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white max-w-2xl"
+          >
+            Design, develop, deliver: my
+            <span class="text-primary">essential gear</span>
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-cyan-400 text-2xl"
+                >
+                  <i class="fab fa-react"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    React.js
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">85%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 85%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-white text-2xl font-bold"
+                >
+                  N
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    Next.js
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">75%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 75%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-yellow-400 text-2xl"
+                >
+                  <i class="fab fa-js-square"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    JavaScript
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">90%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 90%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-green-500 text-2xl"
+                >
+                  <i class="fab fa-node-js"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    Node.js
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">80%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 80%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-green-400 text-2xl"
+                >
+                  <i class="fas fa-leaf"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    MongoDB
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">75%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 75%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-cyan-300 text-2xl"
+                >
+                  <i class="fas fa-wind"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    Tailwind CSS
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">95%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 95%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-orange-500 text-2xl"
+                >
+                  <i class="fab fa-html5"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    HTML &amp; CSS
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">95%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 95%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 text-2xl font-bold"
+                >
+                  ex
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    Express.js
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">70%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 70%"
+              ></div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 hover:border-primary/50 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-gray-800 flex items-center justify-center text-orange-600 text-2xl"
+                >
+                  <i class="fab fa-git-alt"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg text-gray-900 dark:text-white">
+                    Git &amp; GitHub
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Proficiency
+                  </p>
+                </div>
+              </div>
+              <span class="text-primary font-bold text-xl">85%</span>
+            </div>
+            <div
+              class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-2"
+            >
+              <div
+                class="bg-primary h-1.5 rounded-full"
+                style="width: 85%"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      class="py-24 bg-background-light dark:bg-background-dark"
+      id="projects"
+    >
+      <div class="max-w-screen-xl mx-auto px-4">
+        <div class="mb-12">
+          <span
+            class="inline-block py-1 px-3 rounded-full bg-gray-200 dark:bg-gray-800 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-4"
+            >● My Projects</span
+          >
+          <h2
+            class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white max-w-2xl"
+          >
+            Showcasing my <span class="text-primary">creative work</span>
+          </h2>
+          <p class="mt-4 text-gray-600 dark:text-gray-400">
+            Projects I've built while learning web development
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="group bg-card-light dark:bg-card-dark rounded-3xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2"
+          >
+            <div class="relative h-48 overflow-hidden">
+              <div
+                class="absolute inset-0 bg-gray-800 opacity-20 group-hover:opacity-10 transition-opacity z-10"
+              ></div>
+              <img
+                alt="Skills Course App"
+                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK6Q0BAQqAaM_ihzynBavKSyaw5FlxhdJG3o2ev7hXDEFmj0qgtdXmScyrroUGglXoPFyfTqvtmzMIke5XHt8tomtbdKpIkiZKIabA2Abl_8DWs3bq4pY6-prXaCRoAdQStVcTjD3DOM_YTrdmCazScJ-xhxC1Yes3LAoyA3rCbPxsewDI_mSip6t6NRQA1Q62aUPXfW1RK1OQ0Jo5IDOve_S1SYU94GoQAH2xObQQbmZ8FR95gLb-iuiITHxz_M-1vqjHDvG7kxC3"
+              />
+              <div class="absolute bottom-4 left-4 z-20">
+                <h3 class="text-xl font-bold text-white drop-shadow-md">
+                  Skills Course App
+                </h3>
+              </div>
+            </div>
+            <div class="p-6">
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 mb-6 line-clamp-3"
+              >
+                A learning platform offering skill-based courses with video
+                lessons, quizzes, progress tracking, and certificate generation
+                for students.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >React</span
+                >
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >Firebase</span
+                >
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >Tailwind</span
+                >
+              </div>
+              <div class="flex gap-4">
+                <a
+                  class="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-primary transition-colors"
+                  href="#"
+                >
+                  <i class="fab fa-github"></i> Code
+                </a>
+                <a
+                  class="flex items-center gap-2 px-4 py-2 text-sm font-bold text-black bg-primary rounded-full hover:bg-primary-hover transition-colors"
+                  href="#"
+                >
+                  <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group bg-card-light dark:bg-card-dark rounded-3xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2"
+          >
+            <div class="relative h-48 overflow-hidden bg-emerald-900">
+              <div
+                class="absolute inset-0 bg-gray-800 opacity-20 group-hover:opacity-10 transition-opacity z-10"
+              ></div>
+              <div
+                class="w-full h-full flex items-center justify-center opacity-60"
+              >
+                <img
+                  alt="Restaurant App"
+                  class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPjF6p9fxNY9RaL7TiA8DoAbiQJ4MHnFt59_FRb_mXLfzfl93n6uflT_U0jj9-w_Nrw9qyWzgOu_EbAIwabtdJahtsaaDXJGwyGYN6wS_FxUJCNyMXjfBecEDSOmQru5ufYTJpBxE-lbNnVprtBlowL_8QWiF_WpZi1hav7iJbDrVo45c6tfWGEcd6hjyQZsdxAn0c_RGyjf6v6SH761C-Vy1dsUm_QXI18mx3bM-iU7qzPZhVHNV58y29pNINo3iAYIQ7yqZxuAep"
+                />
+              </div>
+              <div class="absolute bottom-4 left-4 z-20">
+                <h3 class="text-xl font-bold text-white drop-shadow-md">
+                  Restaurant App
+                </h3>
+              </div>
+            </div>
+            <div class="p-6">
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 mb-6 line-clamp-3"
+              >
+                A modern restaurant app with online menu browsing, food
+                ordering, table reservations, and real-time order tracking.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >React</span
+                >
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >API</span
+                >
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >CSS</span
+                >
+              </div>
+              <div class="flex gap-4">
+                <a
+                  class="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-primary transition-colors"
+                  href="#"
+                >
+                  <i class="fab fa-github"></i> Code
+                </a>
+                <a
+                  class="flex items-center gap-2 px-4 py-2 text-sm font-bold text-black bg-primary rounded-full hover:bg-primary-hover transition-colors"
+                  href="#"
+                >
+                  <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="group bg-card-light dark:bg-card-dark rounded-3xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-800 hover:border-primary/30 transition-all duration-300 hover:-translate-y-2"
+          >
+            <div class="relative h-48 overflow-hidden bg-rose-900">
+              <div
+                class="absolute inset-0 bg-gray-800 opacity-20 group-hover:opacity-10 transition-opacity z-10"
+              ></div>
+              <div
+                class="w-full h-full flex items-center justify-center bg-gray-200 dark:bg-gray-700"
+              >
+                <img
+                  alt="Emergency Hotline"
+                  class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWa-swvDv21USZrLEmyYelKn2dUpythuawgF7z6jORwxBl_6vkO1HmZKbrTKNBaraF9XeAlwsEmG1A-Jdl0FGZiiUX0eiFqgKx4hFJCeZeqZwf3EvG6qPqwTAaKMsjQ_CBX31JmDaraEbrONttgbqz34erII_CnvDbV_mRW6zSuGvz5lapnA0jiu9L-GTu2sj-xfNTATzOAciltQCq0t9_zImIb7M8gca6gG5A2kqkYEb4NpKAhnjqgUsn3-Kjn4jSEv2IMMqiUe_E"
+                />
+              </div>
+              <div class="absolute bottom-4 left-4 z-20">
+                <h3 class="text-xl font-bold text-white drop-shadow-md">
+                  Emergency Hotline
+                </h3>
+              </div>
+            </div>
+            <div class="p-6">
+              <p
+                class="text-sm text-gray-600 dark:text-gray-400 mb-6 line-clamp-3"
+              >
+                A quick-access emergency support app with one-tap calling,
+                location sharing, and essential hotline numbers for police, fire
+                service, and medical services.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >React</span
+                >
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >Chart.js</span
+                >
+                <span
+                  class="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-300 rounded"
+                  >LocalStorage</span
+                >
+              </div>
+              <div class="flex gap-4">
+                <a
+                  class="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-primary transition-colors"
+                  href="#"
+                >
+                  <i class="fab fa-github"></i> Code
+                </a>
+                <a
+                  class="flex items-center gap-2 px-4 py-2 text-sm font-bold text-black bg-primary rounded-full hover:bg-primary-hover transition-colors"
+                  href="#"
+                >
+                  <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-8 gap-2">
+          <button class="w-3 h-3 rounded-full bg-primary"></button>
+          <button
+            class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700"
+          ></button>
+        </div>
+      </div>
+    </section>
+    <section
+      class="py-24 bg-gray-50 dark:bg-[#0E1518] relative overflow-hidden"
+      id="contact"
+    >
+      <div class="max-w-screen-xl mx-auto px-4 relative z-10">
+        <div class="grid md:grid-cols-2 gap-16">
+          <div class="space-y-8">
+            <div
+              class="inline-block py-1 px-3 rounded-full bg-gray-200 dark:bg-gray-800 text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300"
+            >
+              ● Contact Us
+            </div>
+            <h2
+              class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white leading-tight"
+            >
+              Get in touch to discuss your
+              <span class="text-primary">next project</span>
+            </h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400">
+              Are you ready to take your project to the next level? Whether
+              you're looking for a new website, a web application, or simply
+              need advice.
+            </p>
+            <div class="space-y-6 pt-4">
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-primary shrink-0"
+                >
+                  <span class="material-icons-outlined">location_on</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-900 dark:text-white">
+                    Address
+                  </h4>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">
+                    Bohoddarhat,<br />Chattogram, Bangladesh
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-primary shrink-0"
+                >
+                  <span class="material-icons-outlined">phone</span>
+                </div>
+                <div>
+                  <h4 class="font-bold text-gray-900 dark:text-white">
+                    Phone Number
+                  </h4>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">
+                    +880 1815-198037
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="relative w-32 h-32 mt-8 animate-[spin_10s_linear_infinite]"
+            >
+              <svg height="100%" viewBox="0 0 100 100" width="100%">
+                <defs>
+                  <path
+                    d="M 50, 50
+                                 m -37, 0
+                                 a 37,37 0 1,1 74,0
+                                 a 37,37 0 1,1 -74,0"
+                    id="circle"
+                  ></path>
+                </defs>
+                <text fill="#A3E635" font-size="10" font-weight="bold">
+                  <textPath xlink:href="#circle">
+                    MY RESUME • MY RESUME • MY RESUME •
+                  </textPath>
+                </text>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div
+                  class="w-12 h-12 bg-card-light dark:bg-card-dark rounded-full flex items-center justify-center shadow-md"
+                >
+                  <span
+                    class="material-icons-outlined text-gray-900 dark:text-white"
+                    >description</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-card-light dark:bg-card-dark p-8 rounded-3xl shadow-lg border border-gray-100 dark:border-gray-800"
+          >
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+              Fill out the form below to connect with me. I'll get back to you
+              soon to discuss your project or answer any questions.
+            </p>
+            <form class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label
+                    class="block mb-2 text-xs font-medium text-gray-500 dark:text-gray-400"
+                    for="first-name"
+                    >First Name</label
+                  >
+                  <input
+                    class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3"
+                    id="first-name"
+                    placeholder="John"
+                    type="text"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block mb-2 text-xs font-medium text-gray-500 dark:text-gray-400"
+                    for="last-name"
+                    >Last Name</label
+                  >
+                  <input
+                    class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3"
+                    id="last-name"
+                    placeholder="Doe"
+                    type="text"
+                  />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label
+                    class="block mb-2 text-xs font-medium text-gray-500 dark:text-gray-400"
+                    for="email"
+                    >Email</label
+                  >
+                  <input
+                    class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3"
+                    id="email"
+                    placeholder="john@example.com"
+                    type="email"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block mb-2 text-xs font-medium text-gray-500 dark:text-gray-400"
+                    for="phone"
+                    >Phone Number</label
+                  >
+                  <input
+                    class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3"
+                    id="phone"
+                    placeholder="+880 XXXX-XXXXXX"
+                    type="tel"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  class="block mb-2 text-xs font-medium text-gray-500 dark:text-gray-400"
+                  for="message"
+                  >Message</label
+                >
+                <textarea
+                  class="bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-white text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-3"
+                  id="message"
+                  placeholder="Your message here..."
+                  rows="4"
+                ></textarea>
+              </div>
+              <button
+                class="w-full text-black bg-primary hover:bg-primary-hover focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-900 font-bold rounded-full text-sm px-5 py-3 text-center transition-colors mt-2"
+                type="submit"
+              >
+                Submit Message
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="flex justify-center gap-4 mt-12">
+          <a
+            class="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-white hover:bg-gray-800 hover:border-gray-800 transition-all"
+            href="#"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            class="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-white hover:bg-blue-600 hover:border-blue-600 transition-all"
+            href="#"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+          <a
+            class="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-white hover:bg-sky-500 hover:border-sky-500 transition-all"
+            href="#"
+            ><i class="fab fa-twitter"></i
+          ></a>
+        </div>
+      </div>
+    </section>
+    <footer
+      class="bg-gray-100 dark:bg-[#0B1215] border-t border-gray-200 dark:border-gray-800 pt-16 pb-8"
+    >
+      <div class="max-w-screen-xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <div class="md:col-span-2">
+            <a class="flex items-center space-x-3 mb-4" href="#">
+              <span
+                class="self-center text-2xl font-bold whitespace-nowrap dark:text-white"
+                >Tanjil<span class="text-primary">.</span></span
+              >
+            </a>
+            <p class="text-gray-600 dark:text-gray-400 text-sm max-w-sm mb-6">
+              Fresh graduate passionate about creating beautiful web
+              experiences. Let's build something amazing together!
+            </p>
+            <div class="flex space-x-4">
+              <a
+                class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-black transition-colors"
+                href="#"
+                ><i class="fab fa-github text-sm"></i
+              ></a>
+              <a
+                class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-black transition-colors"
+                href="#"
+                ><i class="fab fa-linkedin-in text-sm"></i
+              ></a>
+              <a
+                class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-black transition-colors"
+                href="#"
+                ><i class="fab fa-twitter text-sm"></i
+              ></a>
+              <a
+                class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-primary hover:text-black transition-colors"
+                href="#"
+                ><i class="fas fa-envelope text-sm"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-900 dark:text-white mb-4">
+              Quick Links
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>
+                <a class="hover:text-primary transition-colors" href="#"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#about"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#skills"
+                  >Skills</a
+                >
+              </li>
+              <li>
+                <a class="hover:text-primary transition-colors" href="#projects"
+                  >Projects</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-900 dark:text-white mb-4">
+              Contact
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li>Bohoddarhat, Chattogram</li>
+              <li>tanjilulislam37@gmail.com</li>
+              <li>+880 1815-198037</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-200 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 dark:text-gray-500"
+        >
+          <p>Copyright © 2025 Shukur. All rights reserved.</p>
+          <p class="mt-2 md:mt-0 flex items-center">
+            Made with <i class="fas fa-heart text-primary mx-1"></i> by Shukur
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
